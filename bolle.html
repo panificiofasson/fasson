@@ -32,7 +32,7 @@
 </div>
 <script>
   /* Pagina con l'icona Fasson per l'app Bolle Fasson: quando si apre dall'icona sulla Home va subito all'app vera (link /exec, che non cambia). */
-  var APP = "https://script.google.com/macros/s/AKfycbwGJBtn7K1gioo5H8T8fnUyJwqBINCM_fTI3XtPQ0tGGaFnhMYzjAs-VXGTn5peoiOc/exec";
+  var APP = "https://script.google.com/macros/s/AKfycbzCXa6vELajz3D4X6YT3cTYkrzQstKoVujkDANOu3FNE0eBDZikiy32gvmWSuOXWbjC/exec";
   document.getElementById("apri").href = APP;
   var daHome = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
   if (daHome) { document.getElementById("msg").textContent = "Apro Bolle Fasson…"; location.replace(APP); }

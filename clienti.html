@@ -26,7 +26,7 @@
 <script>
   /* Pagina "cornice" con l'icona Fasson: dentro c'e' l'app degli ordini dei clienti, identica a prima.
      Il codice del cliente arriva dal link (?cliente=...) e passa all'app cosi' com'e'. */
-  var APP = "https://script.google.com/macros/s/AKfycbyIXJj8cN6uq73CYLGEFXFer6LWRWbBDFOUgam7uw1rB0RNbdwTj60XyYoh_LwcjXJ1Ug/exec";
+  var APP = "https://script.google.com/macros/s/AKfycbzDUqm7im51O8DELb0vTJCAVXjzotnC8fUM9qndP7PUzRzPhhaBiw6UP8LKrg2GUc14/exec";
   var cod = (new URLSearchParams(location.search).get("cliente") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 64);
   document.getElementById("app").src = APP + (cod ? "?cliente=" + encodeURIComponent(cod) : "");
 </script>
