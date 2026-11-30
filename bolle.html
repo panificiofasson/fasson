@@ -21,6 +21,7 @@
   img{width:150px;height:150px;border-radius:32px}
   a.btn{display:block;margin:26px auto 0;padding:16px;border-radius:14px;background:#fff;color:#545568;font-weight:700;text-decoration:none}
   p{line-height:1.45;opacity:.95}
+  #cornice{position:fixed;inset:0;border:0;width:100%;height:100%;display:none;background:#fff}
 </style>
 </head>
 <body>
@@ -30,12 +31,20 @@
   <a class="btn" id="apri" href="#">Apri Bolle Fasson</a>
   <p id="aiuto" style="font-size:15px;margin-top:26px">Per avere l'icona sul telefono: iPhone (Safari) tasto Condividi &rarr; "Aggiungi alla schermata Home"; Android (Chrome) menu &#8942; &rarr; "Aggiungi a schermata Home".</p>
 </div>
+<iframe id="cornice" title="Bolle Fasson"></iframe>
 <script>
   /* Pagina con l'icona Fasson per l'app Bolle Fasson: quando si apre dall'icona sulla Home va subito all'app vera (link /exec, che non cambia). */
   var APP = "https://script.google.com/macros/s/AKfycbzCXa6vELajz3D4X6YT3cTYkrzQstKoVujkDANOu3FNE0eBDZikiy32gvmWSuOXWbjC/exec";
   document.getElementById("apri").href = APP;
   var daHome = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-  if (daHome) { document.getElementById("msg").textContent = "Apro Bolle Fasson…"; location.replace(APP); }
+  /* Computer (in qualsiasi modo si apra: icona, scorciatoia "Apri come finestra" o scheda di Chrome): l'app si carica subito DENTRO questa pagina, senza pulsante, cosi' non compare la striscia con l'indirizzo di Google.
+     Telefoni (iPhone, iPad, Android): come prima, si va al link /exec. ?cornice=1 serve solo per provarla nel browser. */
+  var telefono = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var prova = new URLSearchParams(location.search).get("cornice") === "1";
+  if (!telefono || prova) {
+    var f = document.getElementById("cornice"); f.src = APP; f.style.display = "block";
+    document.querySelector(".box").style.display = "none";
+  } else if (daHome) { document.getElementById("msg").textContent = "Apro Bolle Fasson…"; location.replace(APP); }
 </script>
 </body>
 </html>
