@@ -24,11 +24,33 @@
 <body>
 <iframe id="app" title="Ordini Panificio Fasson"></iframe>
 <script>
-  /* Pagina "cornice" con l'icona Fasson: dentro c'e' l'app degli ordini dei clienti, identica a prima.
-     Il codice del cliente arriva dal link (?cliente=...) e passa all'app cosi' com'e'. */
+  /* Pagina "cornice" con l'icona Fasson: dentro c'e' l'app degli ordini dei clienti.
+     Il codice del cliente arriva dal link (?cliente=...) e passa all'app cosi' com'e'.
+     05/12/2026: ogni link vale al massimo su 2 apparecchi (il controllo lo fa l'app di Google). Qui ogni
+     apparecchio riceve un suo numero a caso, tenuto in questo browser, che viene passato all'app (disp=...).
+     Se il cliente mette l'icona sulla Home, il numero viaggia nel link (ap=...) cosi' l'icona e il browser
+     dello stesso telefono contano come un solo apparecchio. Nessun dato riservato in questa pagina. */
   var APP = "https://script.google.com/macros/s/AKfycbyIXJj8cN6uq73CYLGEFXFer6LWRWbBDFOUgam7uw1rB0RNbdwTj60XyYoh_LwcjXJ1Ug/exec";
-  var cod = (new URLSearchParams(location.search).get("cliente") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 64);
-  document.getElementById("app").src = APP + (cod ? "?cliente=" + encodeURIComponent(cod) : "");
+  var q = new URLSearchParams(location.search);
+  var cod = (q.get("cliente") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 64);
+  function valido(s) { return /^[A-Za-z0-9]{16,40}$/.test(s || ""); }
+  function nuovo() {
+    var c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", a = new Uint8Array(24), s = "";
+    crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) s += c.charAt(a[i] % 62);
+    return s;
+  }
+  var app = navigator.standalone === true;
+  try { app = app || matchMedia("(display-mode: standalone)").matches; } catch (e) {}
+  var disp = "";
+  try { disp = localStorage.getItem("fassonApparecchio") || ""; } catch (e) {}
+  var dalLink = (q.get("ap") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 40);
+  if (!valido(disp)) disp = (app && valido(dalLink)) ? dalLink : nuovo();
+  try { localStorage.setItem("fassonApparecchio", disp); } catch (e) {}
+  if (!app && cod && dalLink !== disp) {
+    try { q.set("ap", disp); history.replaceState(null, "", location.pathname + "?" + q.toString()); } catch (e) {}
+  }
+  document.getElementById("app").src = APP + (cod ? "?cliente=" + encodeURIComponent(cod) + "&disp=" + disp : "");
 </script>
 </body>
 </html>
